@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHATBOT</title>
+</head>
+<body>
+   <marquee><H1><i><u>CHATBOT WEBSITE CREATED BY SAIM ADEEL</u></i></H1></marquee>
+    <div class="chat-container">
+    <div class="chat-header"><h2><u>Chatbot</u></h2></div>
+    <div id="chatbox" class="chatbox"></div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+    <div class="logo">
+  <img src="pic.png.png" alt="Chatbot Logo">
+</div>
+  </div>
+  <style>
+    
+  .logo {
+    width: 60px;       /* size of the logo box */
+    height: 60px;
+    border-radius: 12px; /* rounded corners */
+    overflow: hidden;   /* crop image edges */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;   /* background behind logo */
+    box-shadow: 0 2px 6px yellowgreen;
+  }
+
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* keep image proportion */
+  }
+
+
+    h2{
+      color: #357ab8;
+    }
+    h1{
+      color: yellowgreen;
+    }
+    body{
+      font-family: Arial,  sans-serif;
+      display-flex ;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background:#f0f0f0;
+      margin: 0;
+    }
+    .chatcontainer{
+      width: 400px;
+      height: 500px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chatheader{
+      background: #4a90e2;
+      color:white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+    
+    .chatbox {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      border-color: yellow;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 75%;
+      clear: both;
+    }
+
+    .user-message {
+      background: #4a90e2;
+      color: white;
+      float: right;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot-message {
+      background: #e5e5ea;
+      color: black;
+      float: left;
+      border-bottom-left-radius: 0;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid red;
+      border-bottom:1px solid yellowgreen; 
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    .input-area button {
+      background: #4a90e2;
+      border: none;
+      color: white;
+      padding: 0 20px;
+      cursor: pointer;
+    }
+
+    .input-area button:hover {
+      background: #357ab8;
+    }
+
+
+    
+  </style>
+    <script>
+    const API_KEY = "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"; // ❌ not safe
+
+    function displayMessage(message, sender) {
+      const chatbox = document.getElementById("chatbox");
+      const msg = document.createElement("p");
+      msg.textContent = sender + ": " + message;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const userInput = document.getElementById("userInput");
+      const userMsg = userInput.value;
+
+      if (userMsg.trim() === "") return;
+
+      displayMessage(userMsg, "You");
+
+      try {
+        const response = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + API_KEY
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [{ role: "user", content: userMsg }]
+          })
+        });
+
+        const data = await response.json();
+        const botReply = data.choices[0].message.content;
+        displayMessage(botReply, "Bot");
+      } catch (err) {
+        displayMessage("Error talking to AI 😢", "Bot");
+      }
+
+      userInput.value = "";
+    }
+  </script>
+
+
+  
+    
+</body>
+</html>
